@@ -1,0 +1,432 @@
+<template id="scene-2-template">
+  <div
+    data-composition-id="scene-2"
+    data-width="1080"
+    data-height="1920"
+    class="scene-stage"
+  >
+    <style>
+      [data-composition-id="scene-2"] {
+        background: transparent;
+      }
+    </style>
+
+    <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="s2-viewport-clip">
+          <rect x="0" y="0" width="1080" height="1920" />
+        </clipPath>
+        <radialGradient id="s2-sky-grad" cx="50%" cy="25%" r="75%">
+          <stop offset="0%" stop-color="#1d1146" />
+          <stop offset="55%" stop-color="#0c0420" />
+          <stop offset="100%" stop-color="#040014" />
+        </radialGradient>
+        <linearGradient id="s2-hill-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e6958" />
+          <stop offset="100%" stop-color="#22312a" />
+        </linearGradient>
+        <clipPath id="s2-blanket-clip">
+          <polygon points="210,1215 870,1215 950,1410 130,1410" />
+        </clipPath>
+        <radialGradient id="s2-alley-sky" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#191636" />
+          <stop offset="100%" stop-color="#05040d" />
+        </radialGradient>
+        <radialGradient id="s2-nvg-cone" cx="0%" cy="50%" r="100%">
+          <stop offset="0%" stop-color="#4dff88" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#4dff88" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="s2-beach-night" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#080c1f" />
+          <stop offset="100%" stop-color="#15213e" />
+        </linearGradient>
+      </defs>
+
+      <g clip-path="url(#s2-viewport-clip)">
+        <g class="s2-camera" data-layout-allow-overflow="true">
+          <!-- SUB-BEAT 2A: Exact Match-Cut of Picnic Couple -> Light Goes Out -> Only Their Eyes Remain -->
+          <g class="s2-cut-darkness">
+            <g class="s2-pre-slam">
+              <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-sky-grad)" />
+              <g class="s2-stars-hook"></g>
+              <ellipse cx="540" cy="1160" rx="520" ry="260" fill="#8fb8ff" opacity="0.14" />
+
+              <path d="M -40 1220 Q 540 1050 1120 1220 L 1120 1960 L -40 1960 Z" fill="url(#s2-hill-grad)" stroke="#111217" stroke-width="11" />
+              <path d="M 110 1260 L 122 1230 L 136 1262 M 940 1255 L 955 1225 L 970 1258" fill="none" stroke="#111217" stroke-width="6" stroke-linecap="round" />
+
+              <polygon points="210,1215 870,1215 950,1410 130,1410" fill="#fcfcfc" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+              <g clip-path="url(#s2-blanket-clip)" opacity="0.9">
+                <rect x="130" y="1215" width="140" height="65" fill="#e85454" />
+                <rect x="410" y="1215" width="140" height="65" fill="#e85454" />
+                <rect x="690" y="1215" width="140" height="65" fill="#e85454" />
+                <rect x="270" y="1280" width="140" height="65" fill="#e85454" />
+                <rect x="550" y="1280" width="140" height="65" fill="#e85454" />
+                <rect x="830" y="1280" width="140" height="65" fill="#e85454" />
+                <rect x="130" y="1345" width="140" height="65" fill="#e85454" />
+                <rect x="410" y="1345" width="140" height="65" fill="#e85454" />
+                <rect x="690" y="1345" width="140" height="65" fill="#e85454" />
+              </g>
+              <polygon points="210,1215 870,1215 950,1410 130,1410" fill="none" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+
+              <g transform="translate(760, 1255)">
+                <path d="M 18 0 Q 60 -52 102 0" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                <rect x="0" y="0" width="120" height="78" rx="14" fill="#c96d2e" stroke="#111217" stroke-width="9" />
+                <rect x="-8" y="-12" width="136" height="24" rx="10" fill="#e5914a" stroke="#111217" stroke-width="8" />
+              </g>
+
+              <g class="s2-guy" style="transform-origin: 365px 1285px;">
+                <path d="M 325 1240 Q 285 1280 340 1300 L 420 1295" fill="none" stroke="#3c4874" stroke-width="34" stroke-linecap="round" />
+                <path d="M 325 1240 Q 285 1280 340 1300 L 420 1295" fill="none" stroke="#111217" stroke-width="10" stroke-linecap="round" />
+                <rect x="318" y="1095" width="94" height="145" rx="34" fill="#587ccc" stroke="#111217" stroke-width="10" />
+                <circle cx="365" cy="1005" r="76" fill="#fcfcfc" stroke="#111217" stroke-width="10" />
+                <path d="M 294 985 Q 272 910 340 915 Q 375 865 422 915 Q 456 912 435 975 Q 410 945 365 950 Q 322 945 294 985 Z" fill="#f4d840" stroke="#111217" stroke-width="9" stroke-linejoin="round" />
+                <ellipse cx="348" cy="1005" rx="11" ry="18" fill="#111217" />
+                <ellipse cx="394" cy="1005" rx="11" ry="18" fill="#111217" />
+                <circle cx="352" cy="998" r="4" fill="#ffffff" />
+                <circle cx="398" cy="998" r="4" fill="#ffffff" />
+                <path d="M 355 1040 Q 376 1054 396 1038" fill="none" stroke="#111217" stroke-width="6" stroke-linecap="round" />
+                <g class="s2-guy-arm" style="transform-origin: 400px 1135px;">
+                  <path d="M 398 1132 Q 458 1128 492 1085" fill="none" stroke="#fcfcfc" stroke-width="24" stroke-linecap="round" />
+                  <path d="M 398 1132 Q 458 1128 492 1085" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="496" cy="1080" r="16" fill="#fcfcfc" stroke="#111217" stroke-width="7" />
+                  <path d="M 484 1020 L 520 1020 L 516 1052 Q 502 1068 488 1052 Z" fill="#ffd84d" stroke="#111217" stroke-width="6" />
+                  <line x1="502" y1="1062" x2="502" y2="1086" stroke="#111217" stroke-width="6" />
+                </g>
+              </g>
+
+              <g class="s2-girl" style="transform-origin: 675px 1285px;">
+                <path d="M 635 1240 Q 700 1285 645 1300 L 575 1295" fill="none" stroke="#3c4874" stroke-width="34" stroke-linecap="round" />
+                <path d="M 635 1240 Q 700 1285 645 1300 L 575 1295" fill="none" stroke="#111217" stroke-width="10" stroke-linecap="round" />
+                <rect x="625" y="1098" width="92" height="142" rx="34" fill="#e85454" stroke="#111217" stroke-width="10" />
+                <path d="M 622 975 Q 680 890 742 965 Q 765 1035 735 1090 L 635 1080 Z" fill="#c96d2e" stroke="#111217" stroke-width="9" />
+                <circle cx="670" cy="1005" r="74" fill="#fcfcfc" stroke="#111217" stroke-width="10" />
+                <path d="M 605 975 Q 650 912 726 955 Q 705 935 660 950 Z" fill="#c96d2e" stroke="#111217" stroke-width="8" />
+                <ellipse cx="642" cy="1005" rx="11" ry="18" fill="#111217" />
+                <ellipse cx="688" cy="1005" rx="11" ry="18" fill="#111217" />
+                <circle cx="645" cy="998" r="4" fill="#ffffff" />
+                <circle cx="691" cy="998" r="4" fill="#ffffff" />
+                <path d="M 642 1038 Q 664 1054 684 1040" fill="none" stroke="#111217" stroke-width="6" stroke-linecap="round" />
+                <g class="s2-girl-arm" style="transform-origin: 635px 1135px;">
+                  <path d="M 636 1132 Q 580 1126 550 1085" fill="none" stroke="#fcfcfc" stroke-width="24" stroke-linecap="round" />
+                  <path d="M 636 1132 Q 580 1126 550 1085" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="546" cy="1080" r="16" fill="#fcfcfc" stroke="#111217" stroke-width="7" />
+                  <path d="M 522 1020 L 558 1020 L 554 1052 Q 540 1068 526 1052 Z" fill="#ffd84d" stroke="#111217" stroke-width="6" />
+                  <line x1="540" y1="1062" x2="540" y2="1086" stroke="#111217" stroke-width="6" />
+                </g>
+              </g>
+            </g>
+
+            <rect class="s2-pitch-black" x="0" y="0" width="1080" height="1920" fill="#000000" opacity="0" />
+
+            <!-- Only the Two Pairs of Eyes Remain at Exact Character Eye Coordinates -->
+            <g class="s2-eyes-group" opacity="0">
+              <g class="s2-eyes-left" style="transform-origin: 371px 1005px;">
+                <ellipse cx="348" cy="1005" rx="18" ry="26" fill="#ffffff" />
+                <ellipse cx="394" cy="1005" rx="18" ry="26" fill="#ffffff" />
+                <circle class="s2-pupil-l" cx="350" cy="1007" r="9" fill="#111217" />
+                <circle class="s2-pupil-l" cx="396" cy="1007" r="9" fill="#111217" />
+              </g>
+              <g class="s2-eyes-right" style="transform-origin: 665px 1005px;">
+                <ellipse cx="642" cy="1005" rx="18" ry="26" fill="#ffffff" />
+                <ellipse cx="688" cy="1005" rx="18" ry="26" fill="#ffffff" />
+                <circle class="s2-pupil-r" cx="640" cy="1007" r="9" fill="#111217" />
+                <circle class="s2-pupil-r" cx="686" cy="1007" r="9" fill="#111217" />
+              </g>
+            </g>
+          </g>
+
+          <!-- SUB-BEAT 2B: Expressive Cartoon Werewolf -> Smoke Poof -> Office Guy -->
+          <g class="s2-cut-werewolf" opacity="0">
+            <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-alley-sky)" />
+            <g class="s2-stars-ww"></g>
+            <path d="M -20 1290 L 1100 1290 L 1100 1950 L -20 1950 Z" fill="#23283d" stroke="#111217" stroke-width="11" />
+
+            <!-- True Cartoon Werewolf -->
+            <g class="s2-werewolf" style="transform-origin: 540px 1290px;">
+              <path d="M 465 1130 L 425 1210 L 445 1288 M 605 1130 L 645 1210 L 625 1288" fill="none" stroke="#5f5173" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 465 1130 L 425 1210 L 445 1288 M 605 1130 L 645 1210 L 625 1288" fill="none" stroke="#111217" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 425 1075 Q 290 1035 280 910 Q 345 910 380 980 Q 415 1005 445 1045 Z" fill="#5f5173" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+              <path d="M 395 855 Q 540 775 685 865 L 650 1145 L 430 1145 Z" fill="#5f5173" stroke="#111217" stroke-width="11" stroke-linejoin="round" />
+              <path d="M 465 865 L 540 895 L 615 865 L 590 950 L 540 930 L 490 950 Z" fill="#8b7ca1" stroke="#111217" stroke-width="6" stroke-linejoin="round" />
+              <path d="M 442 930 L 638 930 L 628 1110 L 580 1072 L 540 1118 L 495 1072 L 450 1110 Z" fill="#587ccc" stroke="#111217" stroke-width="8" stroke-linejoin="round" />
+              <polygon points="530,930 554,930 564,1045 542,1072 520,1045" fill="#e85454" stroke="#111217" stroke-width="7" />
+              <path d="M 425 895 Q 340 815 350 715" fill="none" stroke="#5f5173" stroke-width="36" stroke-linecap="round" />
+              <path d="M 425 895 Q 340 815 350 715" fill="none" stroke="#111217" stroke-width="10" stroke-linecap="round" />
+              <path d="M 655 895 Q 740 815 730 715" fill="none" stroke="#5f5173" stroke-width="36" stroke-linecap="round" />
+              <path d="M 655 895 Q 740 815 730 715" fill="none" stroke="#111217" stroke-width="10" stroke-linecap="round" />
+
+              <g transform="translate(540, 745) rotate(-32)">
+                <polygon points="-58,-45 -85,-145 -18,-72" fill="#5f5173" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+                <polygon points="-58,-58 -72,-115 -32,-70" fill="#8b7ca1" />
+                <polygon points="8,-68 38,-155 58,-50" fill="#5f5173" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+                <path d="M -78 15 L -95 -10 L -65 -28 Q -35 -85 40 -62 L 135 -42 Q 152 -26 135 -8 L 62 12 L 118 32 Q 112 52 82 52 L -35 55 Q -75 50 -78 15 Z" fill="#6d5d84" stroke="#111217" stroke-width="11" stroke-linejoin="round" />
+                <path d="M 42 5 L 128 -8 L 95 36 L 35 28 Z" fill="#1a0d16" stroke="#111217" stroke-width="6" />
+                <polygon points="95,-5 104,12 114,-6" fill="#ffffff" />
+                <polygon points="88,33 96,18 104,32" fill="#ffffff" />
+                <ellipse cx="68" cy="24" rx="18" ry="8" fill="#ff749c" />
+                <ellipse cx="136" cy="-26" rx="16" ry="12" fill="#111217" />
+                <ellipse cx="22" cy="-24" rx="16" ry="13" fill="#ffd84d" stroke="#111217" stroke-width="6" />
+                <ellipse cx="24" cy="-24" rx="5" ry="9" fill="#111217" />
+              </g>
+
+              <text class="s2-howl-text comic-callout" x="565" y="505" text-anchor="middle" font-size="68" fill="#ffffff">AWOOO—</text>
+              <text class="s2-wolf-huh comic-callout" x="675" y="575" text-anchor="middle" font-size="72" fill="#ffd84d" opacity="0">?</text>
+            </g>
+
+            <g class="s2-poof" opacity="0" style="transform-origin: 540px 1040px;">
+              <circle cx="445" cy="1040" r="88" fill="#ffffff" stroke="#111217" stroke-width="9" />
+              <circle cx="625" cy="1045" r="84" fill="#ffffff" stroke="#111217" stroke-width="9" />
+              <circle cx="535" cy="955" r="96" fill="#ffffff" stroke="#111217" stroke-width="9" />
+              <circle cx="535" cy="1115" r="90" fill="#ffffff" stroke="#111217" stroke-width="9" />
+              <circle cx="535" cy="1040" r="105" fill="#ffffff" />
+            </g>
+
+            <g class="s2-office-guy" opacity="0" style="transform-origin: 540px 1290px;">
+              <line x1="512" y1="1150" x2="512" y2="1285" stroke="#3c4874" stroke-width="26" stroke-linecap="round" />
+              <line x1="568" y1="1150" x2="568" y2="1285" stroke="#3c4874" stroke-width="26" stroke-linecap="round" />
+              <line x1="512" y1="1150" x2="512" y2="1285" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+              <line x1="568" y1="1150" x2="568" y2="1285" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+              <path d="M 485 1015 L 595 1015 L 590 1155 L 560 1135 L 540 1158 L 515 1138 L 490 1155 Z" fill="#587ccc" stroke="#111217" stroke-width="9" />
+              <polygon points="534,1018 548,1018 552,1105 541,1122 530,1105" fill="#e85454" stroke="#111217" stroke-width="5" />
+              <circle cx="540" cy="935" r="70" fill="#fcfcfc" stroke="#111217" stroke-width="10" />
+              <path d="M 482 905 Q 535 855 602 895 Q 570 885 520 895 Z" fill="#4f4263" stroke="#111217" stroke-width="8" />
+              <ellipse cx="516" cy="938" rx="11" ry="15" fill="#111217" />
+              <ellipse cx="566" cy="938" rx="11" ry="15" fill="#111217" />
+              <line x1="498" y1="926" x2="534" y2="926" stroke="#111217" stroke-width="6" />
+              <line x1="548" y1="926" x2="584" y2="926" stroke="#111217" stroke-width="6" />
+              <line x1="522" y1="974" x2="562" y2="972" stroke="#111217" stroke-width="6" stroke-linecap="round" />
+              <g class="s2-watch-arm" style="transform-origin: 488px 1045px;">
+                <path d="M 488 1045 Q 430 1055 445 1005" fill="none" stroke="#fcfcfc" stroke-width="22" stroke-linecap="round" />
+                <path d="M 488 1045 Q 430 1055 445 1005" fill="none" stroke="#111217" stroke-width="7" stroke-linecap="round" />
+                <rect x="434" y="1008" width="22" height="16" rx="4" fill="#ffd84d" stroke="#111217" stroke-width="4" />
+              </g>
+              <g class="s2-laid-off" opacity="0" style="transform-origin: 540px 790px;">
+                <rect x="370" y="745" width="340" height="72" rx="18" fill="#ffd84d" stroke="#111217" stroke-width="8" />
+                <text x="540" y="794" text-anchor="middle" font-size="38" font-weight="900" fill="#111217">OUT OF A JOB</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- SUB-BEAT 2C: Sea Turtle + NVGs + Centered Compass + Sandcastle BONK -->
+          <g class="s2-cut-turtle" opacity="0">
+            <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-beach-night)" />
+            <g class="s2-stars-tr"></g>
+
+            <g transform="translate(170, 760)">
+              <rect x="85" y="100" width="22" height="440" fill="#7c6034" stroke="#111217" stroke-width="8" />
+              <rect x="10" y="170" width="185" height="58" rx="12" fill="#eed394" stroke="#111217" stroke-width="7" transform="rotate(-8 100 200)" />
+              <text x="102" y="210" text-anchor="middle" font-size="30" font-weight="900" fill="#111217" transform="rotate(-8 100 200)">NORTH?</text>
+              <ellipse cx="96" cy="70" rx="46" ry="54" fill="#8b6b4c" stroke="#111217" stroke-width="8" />
+              <circle cx="76" cy="55" r="18" fill="#ffffff" stroke="#111217" stroke-width="6" />
+              <circle cx="116" cy="55" r="18" fill="#ffffff" stroke="#111217" stroke-width="6" />
+              <circle cx="72" cy="52" r="7" fill="#111217" />
+              <circle cx="122" cy="58" r="7" fill="#111217" />
+              <polygon points="90,66 102,66 96,80" fill="#ffd84d" stroke="#111217" stroke-width="4" />
+            </g>
+
+            <!-- Spinning Compass (needle spins strictly around center (0,0)!) -->
+            <g transform="translate(830, 610)">
+              <circle cx="0" cy="0" r="82" fill="#fcfcfc" stroke="#111217" stroke-width="10" />
+              <circle cx="0" cy="0" r="64" fill="#e9edf5" stroke="#111217" stroke-width="5" />
+              <line x1="0" y1="-60" x2="0" y2="-48" stroke="#111217" stroke-width="5" />
+              <line x1="0" y1="48" x2="0" y2="60" stroke="#111217" stroke-width="5" />
+              <line x1="-60" y1="0" x2="-48" y2="0" stroke="#111217" stroke-width="5" />
+              <line x1="48" y1="0" x2="60" y2="0" stroke="#111217" stroke-width="5" />
+              <g class="s2-compass-needle" style="transform-origin: 0px 0px;">
+                <polygon points="0,-52 13,0 -13,0" fill="#e85454" stroke="#111217" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="0,52 13,0 -13,0" fill="#3c4874" stroke="#111217" stroke-width="5" stroke-linejoin="round" />
+                <circle cx="0" cy="0" r="9" fill="#ffd84d" stroke="#111217" stroke-width="4" />
+              </g>
+            </g>
+
+            <path d="M -30 1230 Q 540 1185 1110 1230 L 1110 1950 L -30 1950 Z" fill="#9a8559" stroke="#111217" stroke-width="11" />
+
+            <g class="s2-sandcastle" style="transform-origin: 830px 1280px;">
+              <rect x="735" y="1080" width="190" height="200" rx="14" fill="#eed394" stroke="#111217" stroke-width="10" />
+              <rect x="720" y="1025" width="60" height="65" rx="8" fill="#eed394" stroke="#111217" stroke-width="9" />
+              <rect x="800" y="965" width="65" height="125" rx="8" fill="#eed394" stroke="#111217" stroke-width="9" />
+              <rect x="880" y="1025" width="60" height="65" rx="8" fill="#eed394" stroke="#111217" stroke-width="9" />
+              <path d="M 800 1280 L 800 1190 Q 832 1150 865 1190 L 865 1280 Z" fill="#7c6034" stroke="#111217" stroke-width="8" />
+              <line x1="832" y1="965" x2="832" y2="895" stroke="#111217" stroke-width="7" />
+              <polygon points="835,898 905,918 835,942" fill="#e85454" stroke="#111217" stroke-width="6" />
+            </g>
+
+            <g class="s2-turtle" style="transform-origin: 260px 1245px;">
+              <ellipse cx="195" cy="1265" rx="34" ry="18" fill="#6cc454" stroke="#111217" stroke-width="8" />
+              <ellipse cx="290" cy="1268" rx="38" ry="20" fill="#84d868" stroke="#111217" stroke-width="8" />
+              <path d="M 165 1235 Q 245 1110 330 1235 Z" fill="#4f9b42" stroke="#111217" stroke-width="10" stroke-linejoin="round" />
+              <path d="M 205 1210 L 245 1160 L 285 1210 Z" fill="#3b7a31" stroke="#111217" stroke-width="6" />
+              <circle cx="352" cy="1205" r="46" fill="#84d868" stroke="#111217" stroke-width="9" />
+              <circle cx="368" cy="1195" r="10" fill="#111217" />
+              <g class="s2-nvg" opacity="0" style="transform-origin: 365px 1195px;">
+                <polygon points="395,1195 660,1115 660,1275" fill="url(#s2-nvg-cone)" />
+                <line x1="312" y1="1195" x2="365" y2="1195" stroke="#111217" stroke-width="12" />
+                <rect x="342" y="1165" width="66" height="58" rx="14" fill="#2c3345" stroke="#111217" stroke-width="8" />
+                <circle cx="385" cy="1194" r="24" fill="#4dff88" stroke="#111217" stroke-width="7" />
+                <circle cx="390" cy="1186" r="7" fill="#ffffff" />
+              </g>
+            </g>
+
+            <g class="s2-bonk-fx" opacity="0" style="transform-origin: 730px 1140px;">
+              <polygon
+                points="730,1010 765,1075 835,1045 795,1115 865,1150 790,1175 820,1245 745,1205 700,1265 690,1190 615,1180 680,1135 635,1065 710,1085"
+                fill="#ffd84d"
+                stroke="#111217"
+                stroke-width="9"
+                stroke-linejoin="round"
+              />
+              <text x="735" y="1162" text-anchor="middle" font-size="72" fill="#e85454" class="comic-callout">BONK!</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <script>
+      (() => {
+        const root = document.querySelector('[data-composition-id="scene-2"]');
+        const M = window.SlapstickMotion;
+        const sceneData = M.getSceneData("scene-2");
+        const duration = sceneData ? sceneData.duration : 14.593;
+
+        const slamTime = 1.63;
+        const werewolfTime = M.findWordTime("scene-2", "werewolves", 3.872);
+        const shrinkTime = 4.53;
+        const turtleTime = M.findWordTime("scene-2", "sea", 7.866);
+        const bonkTime = 11.19;
+
+        M.populateStarfield(root.querySelector(".s2-stars-hook"), 85, 101, 1220);
+        M.populateStarfield(root.querySelector(".s2-stars-ww"), 60, 202, 1280);
+        M.populateStarfield(root.querySelector(".s2-stars-tr"), 65, 203, 1210);
+
+        const tl = gsap.timeline({ paused: true });
+        const cam = root.querySelector(".s2-camera");
+
+        // Active picnic match-cut motion right on frame 0
+        tl.to(root.querySelector(".s2-guy"), { y: -6, duration: 0.55, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0);
+        tl.to(root.querySelector(".s2-girl"), { y: -6, duration: 0.55, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.15);
+        tl.to(root.querySelector(".s2-guy-arm"), { rotation: 10, duration: 0.22, yoyo: true, repeat: 1 }, 0.25);
+        tl.to(root.querySelector(".s2-girl-arm"), { rotation: -10, duration: 0.22, yoyo: true, repeat: 1 }, 0.25);
+
+        // SLAM TO PITCH BLACK: only their exact eyes remain!
+        tl.set(root.querySelector(".s2-pitch-black"), { opacity: 1 }, slamTime);
+        tl.set(root.querySelector(".s2-eyes-group"), { opacity: 1 }, slamTime);
+        M.cameraShake(tl, cam, slamTime, 15, 0.24);
+
+        [slamTime + 0.45, slamTime + 1.25].forEach((bt) => {
+          tl.to([root.querySelector(".s2-eyes-left"), root.querySelector(".s2-eyes-right")], {
+            scaleY: 0.08,
+            duration: 0.06,
+            ease: "power2.in",
+          }, bt);
+          tl.to([root.querySelector(".s2-eyes-left"), root.querySelector(".s2-eyes-right")], {
+            scaleY: 1,
+            duration: 0.08,
+            ease: "power2.out",
+          }, bt + 0.06);
+        });
+        tl.to(root.querySelectorAll(".s2-pupil-l, .s2-pupil-r"), { x: 8, duration: 0.14 }, slamTime + 0.72);
+        tl.to(root.querySelectorAll(".s2-pupil-l, .s2-pupil-r"), { x: -8, duration: 0.14 }, slamTime + 1.50);
+
+        // TRUE CARTOON WEREWOLF CUT
+        tl.set(root.querySelector(".s2-cut-darkness"), { opacity: 0 }, werewolfTime);
+        tl.set(root.querySelector(".s2-cut-werewolf"), { opacity: 1 }, werewolfTime);
+        tl.fromTo(
+          root.querySelector(".s2-werewolf"),
+          { scale: 0.88, y: 20 },
+          { scale: 1.04, y: -8, duration: 0.25, ease: "back.out(1.8)" },
+          werewolfTime
+        );
+        tl.set(root.querySelector(".s2-howl-text"), { opacity: 0 }, shrinkTime - 0.28);
+        tl.fromTo(
+          root.querySelector(".s2-wolf-huh"),
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1.15, duration: 0.18, ease: "back.out(2.4)" },
+          shrinkTime - 0.26
+        );
+
+        // Shrink + Smoke Poof Swap (zero overlapping double body)
+        tl.to(root.querySelector(".s2-werewolf"), {
+          scaleY: 0.42,
+          scaleX: 0.68,
+          duration: 0.52,
+          ease: "power2.in",
+        }, shrinkTime);
+        tl.fromTo(
+          root.querySelector(".s2-poof"),
+          { opacity: 0, scale: 0.35 },
+          { opacity: 1, scale: 1.18, duration: 0.16, ease: "power2.out" },
+          shrinkTime + 0.44
+        );
+        tl.set(root.querySelector(".s2-werewolf"), { opacity: 0 }, shrinkTime + 0.54);
+        tl.fromTo(
+          root.querySelector(".s2-office-guy"),
+          { opacity: 0, scale: 0.85 },
+          { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.9)" },
+          shrinkTime + 0.54
+        );
+        tl.to(root.querySelector(".s2-poof"), { opacity: 0, scale: 1.45, duration: 0.24 }, shrinkTime + 0.58);
+
+        tl.to(root.querySelector(".s2-watch-arm"), { rotation: -22, duration: 0.25, ease: "back.out(1.7)" }, shrinkTime + 1.05);
+        tl.fromTo(
+          root.querySelector(".s2-laid-off"),
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.2)" },
+          shrinkTime + 1.15
+        );
+        tl.to(root.querySelector(".s2-office-guy"), { x: -580, duration: 1.35, ease: "power2.in" }, shrinkTime + 1.85);
+
+        // SEA TURTLE + NVGs + CENTERED COMPASS + BONK
+        tl.set(root.querySelector(".s2-cut-werewolf"), { opacity: 0 }, turtleTime);
+        tl.set(root.querySelector(".s2-cut-turtle"), { opacity: 1 }, turtleTime);
+
+        tl.to(root.querySelector(".s2-compass-needle"), {
+          rotation: 1620,
+          svgOrigin: "0 0",
+          duration: duration - turtleTime,
+          ease: "none",
+        }, turtleTime);
+
+        tl.fromTo(
+          root.querySelector(".s2-nvg"),
+          { opacity: 0, y: -70, scale: 1.35 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2.1)" },
+          turtleTime + 0.72
+        );
+
+        tl.to(root.querySelector(".s2-turtle"), {
+          x: 345,
+          duration: bonkTime - (turtleTime + 1.05),
+          ease: "none",
+        }, turtleTime + 1.05);
+        tl.to(root.querySelector(".s2-turtle"), {
+          rotation: 5,
+          y: -8,
+          duration: 0.18,
+          yoyo: true,
+          repeat: 10,
+          ease: "sine.inOut",
+        }, turtleTime + 1.05);
+
+        M.squashImpact(tl, root.querySelector(".s2-turtle"), bonkTime, { squashX: 0.78, squashY: 1.24, transformOrigin: "100% 50%" });
+        tl.to(root.querySelector(".s2-turtle"), { x: 315, rotation: -8, duration: 0.22, ease: "power2.out" }, bonkTime + 0.05);
+        tl.to(root.querySelector(".s2-sandcastle"), { rotation: 16, scaleY: 0.85, x: 25, duration: 0.25, ease: "back.out(1.8)" }, bonkTime);
+        tl.fromTo(
+          root.querySelector(".s2-bonk-fx"),
+          { opacity: 0, scale: 0.3 },
+          { opacity: 1, scale: 1.12, duration: 0.16, ease: "back.out(2.4)" },
+          bonkTime
+        );
+        tl.to(root.querySelector(".s2-bonk-fx"), { opacity: 0, scale: 1.3, duration: 0.35 }, bonkTime + 0.85);
+        M.cameraShake(tl, cam, bonkTime, 18, 0.32);
+
+        // 0.30s Seamless Whip-Pan Exit Left into Scene 3
+        tl.to(cam, { x: -1080, duration: 0.30, ease: "power2.in" }, duration - 0.30);
+
+        tl.set({}, {}, duration);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-2"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,24 @@
+{
+  "name": "what-if-moon-gone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "hyperframes preview",
+    "render": "hyperframes render --fps 60 --output out/output.mp4",
+    "doctor": "hyperframes doctor",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.80.0",
+    "@hyperframes/core": "^0.10.2",
+    "@hyperframes/producer": "^0.10.2",
+    "dotenv": "^18.0.10",
+    "hyperframes": "^0.10.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+dist/
+out/
+*.mp4
+# Local secrets written by `elevenlabs onboard`
+/.env

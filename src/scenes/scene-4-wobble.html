@@ -1,0 +1,345 @@
+<template id="scene-4-template">
+  <div
+    data-composition-id="scene-4"
+    data-width="1080"
+    data-height="1920"
+    class="scene-stage"
+  >
+    <style>
+      [data-composition-id="scene-4"] {
+        background: transparent;
+      }
+    </style>
+
+    <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="s4-viewport-clip">
+          <rect x="0" y="0" width="1080" height="1920" />
+        </clipPath>
+        <radialGradient id="s4-space-bg" cx="50%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#190e3c" />
+          <stop offset="65%" stop-color="#0c0420" />
+          <stop offset="100%" stop-color="#040014" />
+        </radialGradient>
+        <radialGradient id="s4-earth-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#58b4ff" stop-opacity="0.65" />
+          <stop offset="60%" stop-color="#2f78c8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#2f78c8" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="s4-earth-clip">
+          <circle cx="0" cy="0" r="185" />
+        </clipPath>
+        <linearGradient id="s4-sunny-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b9be8" />
+          <stop offset="100%" stop-color="#a8e8ff" />
+        </linearGradient>
+        <linearGradient id="s4-hot-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c92a2a" />
+          <stop offset="55%" stop-color="#ff6b35" />
+          <stop offset="100%" stop-color="#ffd84d" />
+        </linearGradient>
+      </defs>
+
+      <g clip-path="url(#s4-viewport-clip)">
+        <g class="s4-camera" data-layout-allow-overflow="true">
+          <!-- SUB-BEAT 4A: Ballerina Earth Spinning -> Dizzy Spinning Top Wobble -->
+          <g class="s4-cut-space">
+            <rect x="0" y="0" width="1080" height="1920" fill="url(#s4-space-bg)" />
+            <g class="s4-stars"></g>
+
+            <!-- Tilt Readout Badge -->
+            <g class="s4-tilt-badge" transform="translate(540, 440)">
+              <rect x="-190" y="-44" width="380" height="88" rx="44" fill="#170b38" stroke="#58b4ff" stroke-width="7" />
+              <text class="s4-tilt-text-ok" x="0" y="15" text-anchor="middle" font-size="44" font-weight="900" fill="#ffd84d">AXIS TILT: 23.5°</text>
+              <text class="s4-tilt-text-bad" x="0" y="15" text-anchor="middle" font-size="44" font-weight="900" fill="#e85454" opacity="0">AXIS TILT: 85°?!</text>
+            </g>
+
+            <!-- Moon Anchor -->
+            <g class="s4-moon-anchor" transform="translate(865, 505)">
+              <circle cx="0" cy="0" r="64" fill="#e9edf5" stroke="#111217" stroke-width="8" />
+              <circle cx="-18" cy="-16" r="12" fill="#bac4d8" />
+              <circle cx="22" cy="14" r="16" fill="#bac4d8" />
+              <line x1="-80" y1="40" x2="-175" y2="105" stroke="#8fb8ff" stroke-width="5" stroke-dasharray="12 12" />
+            </g>
+
+            <!-- Earth Ballerina / Spinning Top -->
+            <g transform="translate(540, 880)">
+              <g class="s4-earth-pivot" style="transform-origin: 0px 0px;">
+                <line x1="0" y1="-345" x2="0" y2="345" stroke="#ffd84d" stroke-width="6" stroke-dasharray="14 14" opacity="0.85" />
+                <circle cx="0" cy="0" r="265" fill="url(#s4-earth-halo)" />
+
+                <g class="s4-earth-body" style="transform-origin: 0px 0px;">
+                  <!-- Spinning Earth Sphere & Continents Strip -->
+                  <circle cx="0" cy="0" r="185" fill="#2f78c8" />
+                  <g clip-path="url(#s4-earth-clip)">
+                    <g class="s4-continents-spin">
+                      <!-- Tile 1 (x = -185..185, period = 370px) -->
+                      <path d="M -145 -85 Q -95 -125 -45 -70 Q -20 -20 -65 25 Q -125 35 -145 -15 Z" fill="#5bb24f" stroke="#111217" stroke-width="6" />
+                      <path d="M 35 -115 Q 115 -95 135 -25 Q 105 30 50 10 Q 15 -40 35 -115 Z" fill="#5bb24f" stroke="#111217" stroke-width="6" />
+                      <path d="M -30 60 Q 45 45 85 110 Q 25 155 -35 120 Z" fill="#c2a26d" stroke="#111217" stroke-width="6" />
+                      <!-- Tile 2 (+370px seamless repeat) -->
+                      <path d="M 225 -85 Q 275 -125 325 -70 Q 350 -20 305 25 Q 245 35 225 -15 Z" fill="#5bb24f" stroke="#111217" stroke-width="6" />
+                      <path d="M 405 -115 Q 485 -95 505 -25 Q 475 30 420 10 Q 385 -40 405 -115 Z" fill="#5bb24f" stroke="#111217" stroke-width="6" />
+                      <path d="M 340 60 Q 415 45 455 110 Q 395 155 335 120 Z" fill="#c2a26d" stroke="#111217" stroke-width="6" />
+                    </g>
+                    <ellipse cx="0" cy="-175" rx="95" ry="26" fill="#e8f1fa" />
+                    <path d="M 75 -175 A 185 185 0 0 1 75 175 A 145 185 0 0 0 75 -175 Z" fill="#060414" opacity="0.26" />
+                  </g>
+                  <circle cx="0" cy="0" r="185" fill="none" stroke="#111217" stroke-width="11" />
+
+                  <!-- Cute Ballet Pointe Legs at South Pole -->
+                  <g class="s4-ballet-legs">
+                    <path d="M -38 175 L -22 248" stroke="#4a98e8" stroke-width="22" stroke-linecap="round" />
+                    <path d="M -38 175 L -22 248" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                    <path d="M 38 175 L 22 248" stroke="#4a98e8" stroke-width="22" stroke-linecap="round" />
+                    <path d="M 38 175 L 22 248" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                    <ellipse cx="-20" cy="252" rx="18" ry="12" fill="#ff7eb6" stroke="#111217" stroke-width="7" />
+                    <ellipse cx="20" cy="252" rx="18" ry="12" fill="#ff7eb6" stroke="#111217" stroke-width="7" />
+                  </g>
+
+                  <!-- Proper Layered Pink Ballerina Tutu Dress around Equator (below face!) -->
+                  <g class="s4-tutu-dress">
+                    <!-- Under-ruffle petticoat -->
+                    <path d="M -215 88 Q -150 155 -80 128 Q 0 165 80 128 Q 150 155 215 88 L 185 52 L -185 52 Z" fill="#ffb8d8" stroke="#111217" stroke-width="9" stroke-linejoin="round" />
+                    <!-- Main pleated pink tutu skirt -->
+                    <path d="M -182 48 L 182 48 L 224 96 Q 112 132 0 108 Q -112 132 -224 96 Z" fill="#ff7eb6" stroke="#111217" stroke-width="9" stroke-linejoin="round" />
+                    <!-- Skirt pleat lines -->
+                    <line x1="-90" y1="54" x2="-112" y2="112" stroke="#111217" stroke-width="5" opacity="0.45" />
+                    <line x1="0" y1="54" x2="0" y2="108" stroke="#111217" stroke-width="5" opacity="0.45" />
+                    <line x1="90" y1="54" x2="112" y2="112" stroke="#111217" stroke-width="5" opacity="0.45" />
+                    <!-- Gold waist sash -->
+                    <path d="M -184 44 Q 0 58 184 44 L 182 62 Q 0 76 -182 62 Z" fill="#ffd84d" stroke="#111217" stroke-width="7" />
+                  </g>
+
+                  <!-- Earth Face in Upper-Middle Hemisphere (clear of tutu!) -->
+                  <g class="s4-face-grace">
+                    <path d="M -56 -55 Q -40 -72 -24 -55" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                    <path d="M 24 -55 Q 40 -72 56 -55" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+                    <path d="M -20 -18 Q 0 -2 20 -18" fill="none" stroke="#111217" stroke-width="7" stroke-linecap="round" />
+                    <ellipse cx="-66" cy="-35" rx="15" ry="9" fill="#ff8fb8" opacity="0.6" />
+                    <ellipse cx="66" cy="-35" rx="15" ry="9" fill="#ff8fb8" opacity="0.6" />
+                  </g>
+                  <g class="s4-face-dizzy" opacity="0">
+                    <circle cx="-44" cy="-52" r="24" fill="#ffffff" stroke="#111217" stroke-width="6" />
+                    <circle cx="44" cy="-52" r="24" fill="#ffffff" stroke="#111217" stroke-width="6" />
+                    <path d="M -44 -52 m -10 0 a 10 10 0 1 0 20 0 a 6 6 0 1 0 -12 0" fill="none" stroke="#111217" stroke-width="5" stroke-linecap="round" />
+                    <path d="M 44 -52 m -10 0 a 10 10 0 1 0 20 0 a 6 6 0 1 0 -12 0" fill="none" stroke="#111217" stroke-width="5" stroke-linecap="round" />
+                    <path d="M -32 -6 Q -16 -20 0 -6 Q 16 8 32 -6" fill="none" stroke="#111217" stroke-width="7" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Graceful Overhead Ballet Arms (5th Position Above Head!) -->
+                  <g class="s4-arms-ballet">
+                    <path d="M -172 -25 Q -205 -190 -30 -256" fill="none" stroke="#4a98e8" stroke-width="24" stroke-linecap="round" />
+                    <path d="M -172 -25 Q -205 -190 -30 -256" fill="none" stroke="#111217" stroke-width="9" stroke-linecap="round" />
+                    <path d="M 172 -25 Q 205 -190 30 -256" fill="none" stroke="#4a98e8" stroke-width="24" stroke-linecap="round" />
+                    <path d="M 172 -25 Q 205 -190 30 -256" fill="none" stroke="#111217" stroke-width="9" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Flailing Panic Arms (when Earth wobbles) -->
+                  <g class="s4-arms-panic" opacity="0">
+                    <path d="M -175 -15 Q -255 -65 -235 -140" fill="none" stroke="#4a98e8" stroke-width="24" stroke-linecap="round" />
+                    <path d="M -175 -15 Q -255 -65 -235 -140" fill="none" stroke="#111217" stroke-width="9" stroke-linecap="round" />
+                    <path d="M 175 -15 Q 255 35 245 105" fill="none" stroke="#4a98e8" stroke-width="24" stroke-linecap="round" />
+                    <path d="M 175 -15 Q 255 35 245 105" fill="none" stroke="#111217" stroke-width="9" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Tiny Golden Crown -->
+                  <g class="s4-crown" transform="translate(0, -198)" style="transform-origin: 0px 0px;">
+                    <polygon points="-46,16 -54,-34 -20,-8 0,-48 20,-8 54,-34 46,16" fill="#ffd84d" stroke="#111217" stroke-width="8" stroke-linejoin="round" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- SUB-BEAT 4B: Beach Guy -> Blizzard Bury -> 0.5s Heatwave -> Scorched Barrel -->
+          <g class="s4-cut-beach" opacity="0">
+            <rect x="0" y="0" width="1080" height="1920" fill="url(#s4-sunny-sky)" />
+            <rect class="s4-sky-cold" x="0" y="0" width="1080" height="1920" fill="#c8e0ec" opacity="0" />
+            <rect class="s4-sky-hot" x="0" y="0" width="1080" height="1920" fill="url(#s4-hot-sky)" opacity="0" />
+
+            <circle class="s4-beach-sun" cx="850" cy="290" r="95" fill="#ffd84d" stroke="#111217" stroke-width="10" />
+            <path d="M -30 1245 Q 540 1190 1110 1245 L 1110 1950 L -30 1950 Z" fill="#eed394" stroke="#111217" stroke-width="11" />
+
+            <g class="s4-beach-guy">
+              <path d="M 330 1280 L 420 1120 L 660 1120 L 720 1280" fill="none" stroke="#111217" stroke-width="14" stroke-linecap="round" />
+              <rect x="360" y="1145" width="290" height="34" rx="14" fill="#587ccc" stroke="#111217" stroke-width="9" />
+              <rect x="445" y="995" width="95" height="148" rx="34" fill="#f6c8a6" stroke="#111217" stroke-width="10" />
+              <rect x="445" y="1085" width="95" height="68" rx="18" fill="#e85454" stroke="#111217" stroke-width="9" />
+              <path d="M 538 1118 L 655 1138" stroke="#f6c8a6" stroke-width="28" stroke-linecap="round" />
+              <path d="M 538 1118 L 655 1138" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+              <circle cx="492" cy="918" r="68" fill="#fcfcfc" stroke="#111217" stroke-width="10" />
+              <path d="M 435 890 Q 492 835 552 885" fill="#c96d2e" stroke="#111217" stroke-width="8" />
+              <rect x="446" y="900" width="40" height="26" rx="6" fill="#111217" />
+              <rect x="498" y="900" width="40" height="26" rx="6" fill="#111217" />
+              <line x1="486" y1="912" x2="498" y2="912" stroke="#111217" stroke-width="6" />
+              <path d="M 476 950 Q 492 965 510 950" fill="none" stroke="#111217" stroke-width="6" stroke-linecap="round" />
+              <g transform="translate(615, 960)">
+                <polygon points="-24,0 24,0 0,68" fill="#d99b52" stroke="#111217" stroke-width="7" />
+                <circle cx="0" cy="-16" r="24" fill="#ff91b8" stroke="#111217" stroke-width="7" />
+                <circle cx="0" cy="-48" r="20" fill="#ffd84d" stroke="#111217" stroke-width="7" />
+              </g>
+            </g>
+
+            <g class="s4-blizzard-fx" opacity="0" style="transform-origin: 540px 1280px;">
+              <path d="M -80 560 Q 320 490 760 570 T 1180 540" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" opacity="0.8" />
+              <path d="M -80 780 Q 380 710 820 790 T 1180 760" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity="0.85" />
+              <path d="M 270 1280 Q 320 960 520 945 Q 720 960 765 1280 Z" fill="#e8f1fa" stroke="#111217" stroke-width="11" />
+              <circle cx="515" cy="918" r="64" fill="#c8e0ec" stroke="#111217" stroke-width="10" />
+              <ellipse cx="495" cy="912" rx="10" ry="14" fill="#111217" />
+              <ellipse cx="535" cy="912" rx="10" ry="14" fill="#111217" />
+              <path d="M 488 948 L 502 940 L 516 948 L 530 940 L 542 948" fill="none" stroke="#111217" stroke-width="6" />
+            </g>
+
+            <g class="s4-steam-burst" opacity="0" style="transform-origin: 520px 1120px;">
+              <circle cx="420" cy="960" r="85" fill="#ffffff" stroke="#111217" stroke-width="8" />
+              <circle cx="560" cy="920" r="105" fill="#ffffff" stroke="#111217" stroke-width="8" />
+              <circle cx="640" cy="1020" r="78" fill="#ffffff" stroke="#111217" stroke-width="8" />
+              <text x="530" y="790" text-anchor="middle" font-size="80" fill="#ffd84d" class="comic-callout">TSSHH!</text>
+            </g>
+
+            <g class="s4-barrel-guy" opacity="0" style="transform-origin: 540px 1280px;">
+              <circle cx="540" cy="895" r="68" fill="#d8cfc8" stroke="#111217" stroke-width="10" />
+              <ellipse cx="515" cy="925" rx="22" ry="12" fill="#4f4a48" opacity="0.55" />
+              <path d="M 475 860 L 450 810 L 502 835 L 540 785 L 575 835 L 625 810 L 605 860 Z" fill="#111217" />
+              <circle cx="516" cy="892" r="16" fill="#ffffff" stroke="#111217" stroke-width="6" />
+              <circle cx="564" cy="892" r="16" fill="#ffffff" stroke="#111217" stroke-width="6" />
+              <circle cx="516" cy="892" r="6" fill="#111217" />
+              <circle cx="564" cy="892" r="6" fill="#111217" />
+              <ellipse cx="540" cy="935" rx="18" ry="12" fill="#111217" />
+              <path d="M 435 1005 Q 405 1140 438 1280 L 642 1280 Q 675 1140 645 1005 Z" fill="#7c6034" stroke="#111217" stroke-width="11" />
+              <rect x="424" y="1055" width="232" height="24" rx="8" fill="#2c2d35" stroke="#111217" stroke-width="7" />
+              <rect x="424" y="1195" width="232" height="24" rx="8" fill="#2c2d35" stroke="#111217" stroke-width="7" />
+              <line x1="495" y1="1008" x2="495" y2="1276" stroke="#111217" stroke-width="5" opacity="0.45" />
+              <line x1="585" y1="1008" x2="585" y2="1276" stroke="#111217" stroke-width="5" opacity="0.45" />
+              <path d="M 642 1065 Q 705 1065 712 1015" fill="none" stroke="#d8cfc8" stroke-width="26" stroke-linecap="round" />
+              <path d="M 642 1065 Q 705 1065 712 1015" fill="none" stroke="#111217" stroke-width="8" stroke-linecap="round" />
+              <g transform="translate(715, 985)">
+                <polygon points="-20,0 20,0 0,62" fill="#d99b52" stroke="#111217" stroke-width="7" />
+                <path d="M -26 0 Q 0 -14 26 0 Q 32 16 14 22 L 10 46 Q 4 54 0 24 L -12 36 Q -22 18 -26 0 Z" fill="#ff91b8" stroke="#111217" stroke-width="6" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <script>
+      (() => {
+        const root = document.querySelector('[data-composition-id="scene-4"]');
+        const M = window.SlapstickMotion;
+        const sceneData = M.getSceneData("scene-4");
+        const duration = sceneData ? sceneData.duration : 17.333;
+
+        const wobbleCue = 7.723; // matches spinning-rattle.mp3 @ 41.00s global (33.277 + 7.723)
+        const beachCue = 11.523; // 44.80s global
+        const blizzardCue = 13.273; // matches howling-wind.mp3 @ 46.55s global
+        const heatCue = 15.223; // matches sizzle.mp3 @ 48.50s global
+
+        M.populateStarfield(root.querySelector(".s4-stars"), 85, 404, 1500);
+
+        const tl = gsap.timeline({ paused: true });
+        const cam = root.querySelector(".s4-camera");
+        const pivot = root.querySelector(".s4-earth-pivot");
+        const earthBody = root.querySelector(".s4-earth-body");
+        const spinStrip = root.querySelector(".s4-continents-spin");
+
+        // Smooth cosmic zoom-in entrance (0 -> 0.30s) with Earth ALREADY spinning
+        tl.fromTo(cam, { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "power3.out", transformOrigin: "50% 50%" }, 0);
+
+        // 4A: Graceful Ballerina Spin on 23.5deg tilt (continents spin + subtle pirouette pulse)
+        tl.set(pivot, { rotation: 23.5, x: 0, y: 0, svgOrigin: "0 0" }, 0);
+        tl.fromTo(
+          spinStrip,
+          { x: 0 },
+          { x: -370, duration: 2.2, repeat: 2, ease: "none" },
+          0
+        );
+        tl.to(earthBody, { scaleX: 0.94, y: -14, duration: 0.55, yoyo: true, repeat: 12, ease: "sine.inOut", svgOrigin: "0 0" }, 0);
+        tl.to(root.querySelector(".s4-moon-anchor"), { y: -18, duration: 1.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+        // Moon vanishes -> Earth spins 3x faster & wobbles wildly like a dizzy spinning top!
+        tl.to(root.querySelector(".s4-moon-anchor"), { scale: 0, opacity: 0, duration: 0.2, ease: "power3.in" }, wobbleCue - 0.15);
+        tl.set(root.querySelector(".s4-face-grace"), { opacity: 0 }, wobbleCue);
+        tl.set(root.querySelector(".s4-face-dizzy"), { opacity: 1 }, wobbleCue);
+        tl.set(root.querySelector(".s4-arms-ballet"), { opacity: 0 }, wobbleCue);
+        tl.set(root.querySelector(".s4-arms-panic"), { opacity: 1 }, wobbleCue);
+
+        tl.fromTo(
+          spinStrip,
+          { x: 0 },
+          { x: -370, duration: 0.72, repeat: 4, ease: "none" },
+          wobbleCue
+        );
+
+        const wobbles = [-44, 50, -54, 46, -58, 52, -40, 36];
+        const step = (beachCue - wobbleCue) / wobbles.length;
+        wobbles.forEach((deg, idx) => {
+          tl.to(
+            pivot,
+            {
+              rotation: deg,
+              x: idx % 2 === 0 ? -36 : 36,
+              y: idx % 2 === 0 ? -16 : 14,
+              svgOrigin: "0 0",
+              duration: step,
+              ease: "sine.inOut",
+            },
+            wobbleCue + idx * step
+          );
+          tl.to(
+            root.querySelector(".s4-crown"),
+            { rotation: deg * -0.5, y: -235, duration: step * 0.8, ease: "power2.out", svgOrigin: "0 0" },
+            wobbleCue + idx * step
+          );
+        });
+        tl.set(root.querySelector(".s4-tilt-text-ok"), { opacity: 0 }, wobbleCue + 0.35);
+        tl.set(root.querySelector(".s4-tilt-text-bad"), { opacity: 1 }, wobbleCue + 0.35);
+        tl.to(root.querySelector(".s4-tilt-badge"), { scale: 1.12, duration: 0.18, yoyo: true, repeat: 5 }, wobbleCue);
+
+        // 4B: Cut to Beach Guy
+        tl.set(root.querySelector(".s4-cut-space"), { opacity: 0 }, beachCue);
+        tl.set(root.querySelector(".s4-cut-beach"), { opacity: 1 }, beachCue);
+
+        tl.to(root.querySelector(".s4-sky-cold"), { opacity: 1, duration: 0.25 }, blizzardCue);
+        tl.to(root.querySelector(".s4-beach-sun"), { opacity: 0.15, duration: 0.25 }, blizzardCue);
+        tl.fromTo(
+          root.querySelector(".s4-blizzard-fx"),
+          { opacity: 0, scaleY: 0.2, x: -240 },
+          { opacity: 1, scaleY: 1, x: 0, duration: 0.38, ease: "back.out(1.6)" },
+          blizzardCue + 0.1
+        );
+        M.cameraShake(tl, cam, blizzardCue + 0.15, 16, 0.35);
+
+        // 0.5s Scorching Heatwave Melts Snow
+        tl.to(root.querySelector(".s4-sky-hot"), { opacity: 1, duration: 0.22 }, heatCue);
+        tl.to(root.querySelector(".s4-beach-sun"), { opacity: 1, scale: 1.45, duration: 0.25, ease: "back.out(1.8)" }, heatCue);
+        tl.to(root.querySelector(".s4-blizzard-fx"), { scaleY: 0, opacity: 0, duration: 0.45, ease: "power3.in" }, heatCue);
+        tl.set(root.querySelector(".s4-beach-guy"), { opacity: 0 }, heatCue + 0.2);
+
+        tl.fromTo(
+          root.querySelector(".s4-steam-burst"),
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1.18, duration: 0.28, ease: "power2.out" },
+          heatCue + 0.15
+        );
+        tl.to(root.querySelector(".s4-steam-burst"), { opacity: 0, y: -90, duration: 0.5 }, heatCue + 0.55);
+
+        tl.fromTo(
+          root.querySelector(".s4-barrel-guy"),
+          { opacity: 0, scale: 0.85 },
+          { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" },
+          heatCue + 0.35
+        );
+        M.cameraShake(tl, cam, heatCue + 0.2, 14, 0.28);
+
+        // 0.30s Seamless Whip-Pan Exit Left into Scene 5
+        tl.to(cam, { x: -1080, duration: 0.30, ease: "power2.in" }, duration - 0.30);
+
+        tl.set({}, {}, duration);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-4"] = tl;
+      })();
+    </script>
+  </div>
+</template>

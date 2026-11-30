@@ -1,0 +1,158 @@
+<template id="captions-template">
+  <div
+    id="captions-root"
+    data-composition-id="captions"
+    data-width="1080"
+    data-height="1920"
+    data-timeline-role="captions"
+    data-caption-root="true"
+  >
+    <style>
+      [data-composition-id="captions"] {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      [data-composition-id="captions"] .captions-stage {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 1290px;
+        height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      [data-composition-id="captions"] .caption-phrase {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px 28px;
+        opacity: 0;
+        visibility: hidden;
+        text-align: center;
+      }
+
+      [data-composition-id="captions"] .caption-word {
+        display: inline-block;
+        font-family: 'Nunito', 'Outfit', 'Inter', sans-serif;
+        font-size: 62px;
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        -webkit-text-stroke: 14px #111217;
+        paint-order: stroke fill;
+        text-shadow: 0 7px 0 #09090f;
+        transform-origin: 50% 65%;
+      }
+    </style>
+
+    <div class="captions-stage" id="captions-stage" data-layout-allow-safe-zone="true"></div>
+
+    <script>
+      (() => {
+        const data = window.__TIMING_DATA__;
+        const stage = document.getElementById("captions-stage");
+        const tl = gsap.timeline({ paused: true });
+
+        if (!data || !Array.isArray(data.words) || !stage) {
+          tl.set({}, {}, 60);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["captions"] = tl;
+          return;
+        }
+
+        // Group words into punchy 3-4 word vertical caption phrases without crossing scene boundaries
+        const phrases = [];
+        let bucket = [];
+        for (let i = 0; i < data.words.length; i++) {
+          const w = data.words[i];
+          const prev = bucket[bucket.length - 1];
+          const sceneChanged = prev && prev.sceneId !== w.sceneId;
+          const longPause = prev && w.start - prev.end > 0.45;
+          const endsSentence = prev && /[.!?—]$/.test(prev.word);
+
+          if (bucket.length >= 4 || sceneChanged || longPause || (bucket.length >= 2 && endsSentence)) {
+            phrases.push(bucket);
+            bucket = [];
+          }
+          bucket.push(w);
+        }
+        if (bucket.length > 0) phrases.push(bucket);
+
+        for (let p = 0; p < phrases.length; p++) {
+          const group = phrases[p];
+          const nextGroup = phrases[p + 1];
+          const pStart = group[0].start;
+          const rawEnd = group[group.length - 1].end + 0.18;
+          const pEnd = nextGroup ? Math.min(rawEnd, nextGroup[0].start - 0.02) : Math.min(rawEnd, data.totalDuration);
+
+          const phraseEl = document.createElement("div");
+          phraseEl.className = "caption-phrase";
+
+          const wordEls = group.map((item) => {
+            const span = document.createElement("span");
+            span.className = "caption-word";
+            span.textContent = item.word;
+            phraseEl.appendChild(span);
+            return { el: span, item };
+          });
+
+          stage.appendChild(phraseEl);
+
+          // Mount phrase with punchy pop-in
+          tl.set(phraseEl, { visibility: "visible", opacity: 1, scale: 0.9, y: 10 }, pStart);
+          tl.to(
+            phraseEl,
+            { scale: 1, y: 0, duration: 0.12, ease: "back.out(2.2)" },
+            pStart
+          );
+
+          // Highlight each spoken word frame-accurately
+          for (let j = 0; j < wordEls.length; j++) {
+            const { el, item } = wordEls[j];
+            const wDur = Math.max(0.08, item.end - item.start);
+            tl.to(
+              el,
+              {
+                color: "#FFD84D",
+                scale: 1.14,
+                y: -6,
+                duration: 0.06,
+                ease: "power2.out",
+              },
+              item.start
+            );
+            tl.to(
+              el,
+              {
+                color: "#FFFFFF",
+                scale: 1,
+                y: 0,
+                duration: 0.09,
+                ease: "power2.inOut",
+              },
+              item.start + wDur
+            );
+          }
+
+          // Clean hide at phrase end
+          tl.set(phraseEl, { opacity: 0, visibility: "hidden" }, Math.max(pStart + 0.14, pEnd));
+        }
+
+        tl.set({}, {}, data.totalDuration || 60);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["captions"] = tl;
+      })();
+    </script>
+  </div>
+</template>

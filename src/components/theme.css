@@ -1,0 +1,99 @@
+:root {
+  --space-void: #040014;
+  --space-indigo: #0c0420;
+  --space-nebula: #170b38;
+  --star-bright: #ffffff;
+  --star-cool: #cbd5ff;
+
+  --earth-ocean: #2f78c8;
+  --earth-ocean-hi: #4a98e8;
+  --earth-land: #5bb24f;
+  --earth-desert: #c2a26d;
+  --earth-ice: #e8f1fa;
+
+  --moon-base: #e9edf5;
+  --moon-crater: #bac4d8;
+
+  --ink-black: #111217;
+  --skin-paper: #fcfcfc;
+  --skin-warm: #f6c8a6;
+  --hair-blonde: #f4d840;
+  --hair-ginger: #c96d2e;
+  --suit-navy: #3c4874;
+  --shirt-sky: #587ccc;
+  --coral-red: #e85454;
+  --sun-gold: #ffd84d;
+  --mint-nvg: #4dff88;
+  --beach-sand: #eed394;
+  --mud-brown: #7c6034;
+  --ice-cyan: #c8e0ec;
+  --grass-sage: #5c6c58;
+
+  --font-display: 'Nunito', 'Outfit', 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--space-void);
+  font-family: var(--font-display);
+  user-select: none;
+}
+
+#root {
+  position: relative;
+}
+
+.scene-stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+.scene-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+.banner-pill {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 38px;
+  border-radius: 999px;
+  border: 8px solid var(--ink-black);
+  background: var(--sun-gold);
+  color: var(--ink-black);
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 0 var(--ink-black);
+  white-space: nowrap;
+  z-index: 20;
+}
+
+.comic-callout {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  paint-order: stroke fill;
+  stroke: var(--ink-black);
+  stroke-width: 16px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}

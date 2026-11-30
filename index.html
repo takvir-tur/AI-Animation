@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>What If the Moon Disappeared?</title>
+    <link rel="stylesheet" href="src/components/theme.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="src/components/timing-data.js"></script>
+    <script src="src/components/motion.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="root"
+      data-root="true"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-fps="60"
+    >
+      <!-- Track 0 & Track 1: Alternating Video Tracks with 0.30s Seamless Overlap & 0.18s J-Cut Lead -->
+      <div
+        id="scene-1-hook"
+        data-composition-id="scene-1"
+        data-composition-src="src/scenes/scene-1-hook.html"
+        data-start="0"
+        data-track-index="0"
+      ></div>
+      <div
+        id="scene-2-darkness"
+        data-composition-id="scene-2"
+        data-composition-src="src/scenes/scene-2-darkness.html"
+        data-start="6.27"
+        data-track-index="1"
+      ></div>
+      <div
+        id="scene-3-tides"
+        data-composition-id="scene-3"
+        data-composition-src="src/scenes/scene-3-tides.html"
+        data-start="20.563"
+        data-track-index="0"
+      ></div>
+      <div
+        id="scene-4-wobble"
+        data-composition-id="scene-4"
+        data-composition-src="src/scenes/scene-4-wobble.html"
+        data-start="33.277"
+        data-track-index="1"
+      ></div>
+      <div
+        id="scene-5-punchline"
+        data-composition-id="scene-5"
+        data-composition-src="src/scenes/scene-5-punchline.html"
+        data-start="50.31"
+        data-track-index="0"
+      ></div>
+
+      <!-- Track 2: Frame-Accurate Kinetic Captions -->
+      <div
+        id="captions-layer"
+        data-composition-id="captions"
+        data-composition-src="src/components/captions.html"
+        data-start="0"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-timeline-role="captions"
+        data-caption-root="true"
+        data-layout-allow-safe-zone="true"
+      ></div>
+
+      <!-- Track 3: Master ElevenLabs Voiceover Narration (0.30s leading buffer + 30ms fades) -->
+      <audio
+        id="vo-master"
+        data-start="0"
+        data-duration="60.3"
+        data-track-index="3"
+        data-volume="1"
+        data-fade-in="0.03"
+        data-fade-out="0.03"
+        src="public/voiceover.mp3"
+      ></audio>
+
+      <!-- Track 4: Primary Slapstick SFX Cues (shifted +0.30s, non-overlapping, 30ms micro-fades) -->
+      <audio id="sfx-pop" data-start="1" data-duration="0.6" data-track-index="4" data-volume="0.85" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/pop.mp3"></audio>
+      <audio id="sfx-crickets" data-start="1.65" data-duration="3.48" data-track-index="4" data-volume="0.48" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/crickets.mp3"></audio>
+      <audio id="sfx-switch-click" data-start="7.9" data-duration="0.6" data-track-index="4" data-volume="0.85" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/switch-click.mp3"></audio>
+      <audio id="sfx-slide-whistle" data-start="10.8" data-duration="1.76" data-track-index="4" data-volume="0.72" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/slide-whistle.mp3"></audio>
+      <audio id="sfx-bonk" data-start="17.46" data-duration="0.68" data-track-index="4" data-volume="0.85" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/bonk.mp3"></audio>
+      <audio id="sfx-balloon-deflate" data-start="25.6" data-duration="2" data-track-index="4" data-volume="0.78" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/balloon-deflate.mp3"></audio>
+      <audio id="sfx-wet-splat" data-start="27.85" data-duration="0.88" data-track-index="4" data-volume="0.85" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/wet-splat.mp3"></audio>
+      <audio id="sfx-crab-snip" data-start="31.15" data-duration="0.68" data-track-index="4" data-volume="0.85" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/crab-snip.mp3"></audio>
+      <audio id="sfx-spinning-rattle" data-start="41" data-duration="3.48" data-track-index="4" data-volume="0.68" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/spinning-rattle.mp3"></audio>
+      <audio id="sfx-howling-wind" data-start="46.55" data-duration="2.48" data-track-index="4" data-volume="0.65" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/howling-wind.mp3"></audio>
+      <audio id="sfx-groovy-bass" data-start="50.55" data-duration="4" data-track-index="4" data-volume="0.65" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/groovy-bass.mp3"></audio>
+      <audio id="sfx-squeak" data-start="55.15" data-duration="0.8" data-track-index="4" data-volume="0.82" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/squeak.mp3"></audio>
+
+      <!-- Track 5: Secondary Overlapping SFX Cue -->
+      <audio id="sfx-sizzle" data-start="48.5" data-duration="1.2" data-track-index="5" data-volume="0.8" data-fade-in="0.03" data-fade-out="0.03" src="public/sfx/sizzle.mp3"></audio>
+
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const totalDuration = window.__TIMING_DATA__ ? window.__TIMING_DATA__.totalDuration : 60.3;
+          tl.set({}, {}, totalDuration);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["root"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>
